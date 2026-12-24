@@ -23,6 +23,7 @@ Currently:
 - `linux/scripts/` — standalone executable scripts (`create_swap.sh`, `nuke_docker.sh`, `firing_range.sh`)
 - `linux/functions/` — shell functions meant to be sourced from `.bashrc`/`.zshrc`, not executed (`winclip.sh`)
 - `linux/tmux/` — tmux configs and session-builder scripts
+- `linux/cloud/` — cloud provider tooling (`install_cloud_clis.sh`)
 
 When adding something that fits an existing directory, put it there. When it
 doesn't, create a new `<platform>/<kind>/` directory rather than dropping files
