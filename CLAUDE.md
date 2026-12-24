@@ -20,9 +20,10 @@ Organize by platform, then by kind:
 
 Currently:
 
-- `linux/scripts/` — standalone executable scripts (`create_swap.sh`, `nuke_docker.sh`, `firing_range.sh`)
+- `linux/scripts/` — standalone executable scripts (`create_swap.sh`, `nuke_docker.sh`, `firing_range.sh`, `setup_new_host.sh`)
 - `linux/functions/` — shell functions meant to be sourced from `.bashrc`/`.zshrc`, not executed (`winclip.sh`)
 - `linux/tmux/` — tmux configs and session-builder scripts
+- `linux/zsh/` — zsh dotfiles installed onto new hosts (`zshrc` template, `mc-aliases.zsh`)
 - `linux/cloud/` — cloud provider tooling (`install_cloud_clis.sh`)
 
 When adding something that fits an existing directory, put it there. When it
@@ -54,6 +55,12 @@ and the `tmux-windows-*.sh` scripts kill and recreate named tmux sessions. When
 editing these, preserve the existing guard rails (root checks, "already exists"
 checks, `2>/dev/null` on kill-session). Do not run them against this machine to
 test a change unless asked to.
+
+`setup_new_host.sh` is the broadest of these: it replaces dotfiles, changes the
+login shell, and adds the user to the `docker` and `wireshark` groups. It is
+meant for a freshly deployed instance, not for a host you have already set up.
+Test changes to it with `--dry-run`, which narrates every action and makes no
+changes (the one exception being `apt-get update`).
 
 `linux/scripts/firing_range.sh` intentionally deploys known-vulnerable web apps
 for local security testing. It is a lab tool, not something broken that needs

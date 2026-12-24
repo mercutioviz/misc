@@ -1,0 +1,62 @@
+# zshrc
+# Template for ~/.zshrc on a newly provisioned host.
+#
+# Installed by linux/scripts/setup_new_host.sh, which replaces the
+# @@REPO_DIR@@ placeholder below with the real path to this repo checkout
+# (normally ~/misc) before copying the file into place.
+#
+# Any existing ~/.zshrc is backed up to ~/.zshrc.bak.<timestamp> first.
+#
+# Machine-specific settings do NOT belong in this file, because a re-run of
+# the setup script will overwrite it. Put them in ~/.zshrc.local, which is
+# sourced at the end and never touched by the setup script.
+
+############################################
+# OH MY ZSH
+############################################
+
+export ZSH="$HOME/.oh-my-zsh"
+
+ZSH_THEME="robbyrussell"
+
+# git, docker and tmux ship with oh-my-zsh. zsh-syntax-highlighting and
+# zsh-autosuggestions are external and are cloned into $ZSH_CUSTOM/plugins
+# by the setup script. zsh-syntax-highlighting must come before
+# zsh-autosuggestions, and both should stay near the end of the list.
+plugins=(git docker tmux zsh-syntax-highlighting zsh-autosuggestions)
+
+# Do NOT let the tmux plugin start tmux for us. These hosts are usually SSH
+# targets reached from a bastion that is already running an outer tmux; an
+# autostart here would nest a third session inside the inner one.
+ZSH_TMUX_AUTOSTART=false
+
+source "$ZSH/oh-my-zsh.sh"
+
+############################################
+# ENVIRONMENT
+############################################
+
+# pipx / pip --user installs, and anything else dropped in ~/.local/bin.
+export PATH="$HOME/.local/bin:$PATH"
+
+export EDITOR=nano
+export VISUAL=nano
+
+############################################
+# REPO-PROVIDED SHELL FUNCTIONS
+############################################
+
+# winclip(): pipe text to the Windows clipboard over OSC 52. Sourced from the
+# repo rather than pasted in here, so there is exactly one copy of it.
+# See linux/functions/winclip.sh.
+if [[ -r "@@REPO_DIR@@/linux/functions/winclip.sh" ]]; then
+    source "@@REPO_DIR@@/linux/functions/winclip.sh"
+fi
+
+############################################
+# LOCAL OVERRIDES (not managed by the setup script)
+############################################
+
+if [[ -r "$HOME/.zshrc.local" ]]; then
+    source "$HOME/.zshrc.local"
+fi
